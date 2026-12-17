@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+/* === 클래식 오페라 극장 픽셀아트 컬러 팔레트 (14색 체계) ===
+ * 암부/그림자: #0D0E12, #18171C, #272226
+ * 벨벳 커튼/경고: #3D1419, #6E1F26, #B8353B
+ * 원목/발코니 벽면: #36271E, #5C4330
+ * 앤틱 골드/조명: #8F6B32, #C99D4E, #F0CE86
+ * 웜 아이보리/팻말/텍스트: #E8DFC8
+ * 안전/망꾼 포인트: #4E8C7D
+ * 경찰 단속 사이렌 포인트: #C94A4A, #3A6EA5
+ */
+
+@layer base {
+  * {
+    border-radius: 0 !important;
+  }
+
+  html,
+  body {
+    background-color: #0D0E12;
+    color: #E8DFC8;
+    font-family: 'Galmuri11', 'DungGeunMo', monospace;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* 픽셀 그래픽 선명도 강제 */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  shape-rendering: crispEdges;
+}
+
+/* 금빛 이중 픽셀 테두리 프레임 (원목/어두운 배경 + 외곽 검정/골드 이중선) */
+.pixel-gold-frame {
+  position: relative;
+  border: 2px solid #C99D4E;
+  box-shadow:
+    inset 0 0 0 2px #0D0E12,
+    0 0 0 2px #0D0E12,
+    4px 4px 0 0 #0D0E12;
+}
+
+.pixel-wood-frame {
+  position: relative;
+  background-color: #18171C;
+  border: 2px solid #C99D4E;
+  box-shadow:
+    inset 0 0 0 2px #36271E,
+    0 0 0 2px #0D0E12,
+    0 -2px 0 0 #0D0E12;
+}
+
+.pixel-dialogue-frame {
+  border: 2px solid #C99D4E;
+  box-shadow:
+    inset 0 0 0 2px #0D0E12,
+    0 0 0 2px #0D0E12;
+}
+
+.pixel-shadow {
+  box-shadow: 4px 4px 0 0 #0D0E12;
+}
+
+.pixel-shadow-sm {
+  box-shadow: 2px 2px 0 0 #0D0E12;
+}
+
+.pixel-btn {
+  box-shadow: 2px 2px 0 0 #0D0E12;
+  transition: transform 60ms steps(2), background-color 80ms steps(2);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 #0D0E12;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 #0D0E12;
+}
+
+/* 숫자 입력창 기본 증감 화살표 숨김 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* 망꾼 경고 시 상단 12x12 눈 아이콘 흔들림 */
+@keyframes lookoutShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* 망꾼 경고 시 도주 버튼 강조 펄스 */
+@keyframes escapePulse {
+  0%, 100% {
+    box-shadow: 2px 2px 0 0 #0D0E12, 0 0 0 0 rgba(201, 74, 74, 0.7);
+  }
+  50% {
+    box-shadow: 2px 2px 0 0 #0D0E12, 0 0 0 3px rgba(201, 74, 74, 0.45);
+  }
+}
+
+.animate-lookout-shake {
+  animation: lookoutShake 300ms steps(4, end) infinite;
+}
+
+.animate-escape-pulse {
+  animation: escapePulse 680ms steps(2, end) infinite;
+}
+
+/* 커스텀 픽셀 스크롤바 (모달/영수증 스크롤용) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0E12;
+}
+::-webkit-scrollbar-thumb {
+  background: #8F6B32;
+}
+
+/* 세로 비율이 큰 창에서는 480x270 캔버스를 상단 바 아래·확대된 하단 패널 위 공간에 맞춰 배치 */
+@media (max-aspect-ratio: 15/10) {
+  .opera-canvas-shell:not(.opera-canvas-dimmed) {
+    padding-top: 42px;
+    padding-bottom: 248px;
+  }
+}
+
+/* 16:9 PNG 배경 + 퍼센트 좌표 오버레이 전용 컨테이너 쿼리 컨텍스트 */
+.day-stage-frame {
+  container-type: inline-size;
+}
+
+.ilsu-outline-lg {
+  text-shadow:
+    -2px -2px 0 #141010,
+    2px -2px 0 #141010,
+    -2px 2px 0 #141010,
+    2px 2px 0 #141010,
+    0 3px 0 #141010;
+}
+
+.ilsu-outline-sm {
+  text-shadow:
+    -1px -1px 0 #141010,
+    1px -1px 0 #141010,
+    -1px 1px 0 #141010,
+    1px 1px 0 #141010;
+}
+
+/* 사망 컷신: 발포 순간 30ms 초미세 충격 진동 (2~3px 한정, 회전·스케일·이동 절대 없음) */
+@keyframes microShotShake {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(-3px, 2px);
+  }
+  55% {
+    transform: translate(2px, -2px);
+  }
+  80% {
+    transform: translate(-2px, 1px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.animate-micro-shot-shake {
+  animation: microShotShake 30ms steps(2, end) 1 both;
+}
+
+/* 사망 컷신: 비선형 총구 섬광 곡선 (130ms / 4발 160ms)
+ * 0%: 기본 어둠(1) -> 6%: 즉각 최대 밝기(0) -> 30%: 유지(0) -> 55%: 급감·약 35% 잔광(0.65) -> 100%: 기본 어둠(1)
+ */
+@keyframes muzzleDarknessLift {
+  0% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 사망 컷신: 역전 그림자 마스크 레이어 보완 곡선
+ * (그림자 내부 실효 어둠이 전 구간에서 정확히 0.82로 일정하게 유지되도록 보정)
+ */
+@keyframes muzzleShadowMaskHold {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 사망 컷신: z-15 차가운 백색 총구 섬광 광원 곡선 (1~3발) */
+@keyframes muzzleColdGlare {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.88;
+  }
+  55% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 사망 컷신: 4발째 근접 사격 과노출 광원 곡선 */
+@keyframes muzzleColdGlareFinal {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.96;
+  }
+  55% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 사망 컷신: 4발째 전용 네 모서리 도트 붉은 혈흔 비네팅 곡선 (160ms 동기화) */
+@keyframes shot4BloodVignette {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.96;
+  }
+  30% {
+    opacity: 0.92;
+  }
+  55% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 상환 거부 직후 붉은 경고 배너 (2.5초 표시 후 서서히 페이드아웃) */
+@keyframes defaultWarningFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
+
+.animate-default-warning {
+  animation: defaultWarningFade 3100ms ease-out forwards;
+}
